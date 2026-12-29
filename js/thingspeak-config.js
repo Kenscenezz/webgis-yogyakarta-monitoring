@@ -17,7 +17,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.371787,
     "suhu": 32.4,
     "kelembaban": 63.0,
-    "foto": "images/titik1.png"
+    "foto": "images/foto_qgis.jpg"
   },
   {
     "id": 2,
@@ -34,7 +34,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.3752,
     "suhu": 26.8,
     "kelembaban": 78.0,
-    "foto": "images/titik2.png"
+    "foto": "images/foto_qgis.jpg"
   },
   {
     "id": 3,
@@ -51,7 +51,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.3712,
     "suhu": 29.6,
     "kelembaban": 71.0,
-    "foto": "images/titik3.png"
+    "foto": "images/foto_qgis.jpg"
   },
   {
     "id": 4,
@@ -68,7 +68,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.3594,
     "suhu": 28.1,
     "kelembaban": 75.0,
-    "foto": "images/titik4.png"
+    "foto": "images/foto_wokwi.jpg"
   },
   {
     "id": 5,
@@ -85,7 +85,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.3635,
     "suhu": 31.0,
     "kelembaban": 66.0,
-    "foto": "images/titik5.png"
+    "foto": "images/foto_wokwi.jpg"
   },
   {
     "id": 6,
@@ -102,7 +102,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.3568,
     "suhu": 27.4,
     "kelembaban": 76.0,
-    "foto": "images/titik6.png"
+    "foto": "images/foto_wokwi.jpg"
   },
   {
     "id": 7,
@@ -119,7 +119,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.3502,
     "suhu": 28.9,
     "kelembaban": 72.0,
-    "foto": "images/titik7.png"
+    "foto": "images/foto_thingspeak.jpg"
   },
   {
     "id": 8,
@@ -136,7 +136,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.3885,
     "suhu": 30.5,
     "kelembaban": 68.0,
-    "foto": "images/titik8.png"
+    "foto": "images/foto_thingspeak.jpg"
   },
   {
     "id": 9,
@@ -153,7 +153,7 @@ window.WEBGIS_POINTS = [
     "lon": 110.3995,
     "suhu": 27.9,
     "kelembaban": 74.0,
-    "foto": "images/titik9.png"
+    "foto": "images/foto_thingspeak.jpg"
   }
 ];
 
