@@ -71,10 +71,12 @@ function renderStatusSummary(elId) {
   if (!el || !window.WEBGIS_POINTS) return;
   const liveCount = window.WEBGIS_POINTS.filter((p) => p.status === "live").length;
   const pendCount = window.WEBGIS_POINTS.length - liveCount;
+  const statusHtml = pendCount === 0
+    ? `<span class="live-pill">${liveCount}/${window.WEBGIS_POINTS.length} Channel LIVE · Real-Time ThingSpeak</span>`
+    : `<span class="live-pill">${liveCount}/${window.WEBGIS_POINTS.length} LIVE</span> · <span class="pend-pill">${pendCount} Batch 2 Pending</span>`;
   el.innerHTML =
     `<span>Status Channel ThingSpeak</span>` +
-    `<span><span class="live-pill">${liveCount}/${window.WEBGIS_POINTS.length} LIVE</span> · ` +
-    `<span class="pend-pill">${pendCount} Batch 2 Pending</span></span>`;
+    `<span>${statusHtml}</span>`;
 }
 
 function renderHomeCards() {
@@ -95,7 +97,7 @@ function renderHomeCards() {
           <div class="point-coordinate">
             <p>Lat: <span id="home-lat-${pt.id}">${Number(pt.lat).toFixed(6)}</span></p>
             <p>Lon: <span id="home-lon-${pt.id}">${Number(pt.lon).toFixed(6)}</span></p>
-            <p>Target: ${Number(pt.suhu).toFixed(1)}°C | ${Number(pt.kelembaban).toFixed(0)}%</p>
+            <p>Suhu: ${Number(pt.suhu).toFixed(1)}°C | RH: ${Number(pt.kelembaban).toFixed(0)}%</p>
           </div>
           <a class="gotomaps" target="_blank" href="https://www.google.com/maps?q=${pt.lat},${pt.lon}" title="Buka di Google Maps">🗺️</a>
         </div>

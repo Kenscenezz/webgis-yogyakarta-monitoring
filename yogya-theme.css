@@ -38,13 +38,30 @@
   color: #fcd34d;
 }
 .monitoring-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 20px;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 22px;
+  align-items: stretch;
 }
 .monitoring-cards .card {
   width: 100% !important;
   max-width: none !important;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 1024px) {
+  .monitoring-cards,
+  .doc-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  .monitoring-cards,
+  .doc-gallery {
+    grid-template-columns: 1fr !important;
+  }
 }
 .stasiun-thumbnail {
   width: 100% !important;
@@ -157,8 +174,8 @@
 }
 .doc-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
   margin-top: 12px;
 }
 .doc-card {

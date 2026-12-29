@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="css/leaflet-search.css" />
     <link rel="stylesheet" href="css/leaflet-measure.css" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="yogya-theme.css" />
+    <link rel="stylesheet" href="yogya-theme.css?v=3" />
     <style>
       #map {
         width: 100%;
@@ -78,11 +78,11 @@
     <script src="js/L.Control.Locate.min.js"></script>
     <script src="js/leaflet-hash.js"></script>
     <script src="js/leaflet-measure.js"></script>
-    <script src="js/thingspeak-config.js"></script>
+    <script src="js/thingspeak-config.js?v=3"></script>
     <script src="data/administrasi_kota_yogyakarta_1.js"></script>
     <script src="data/radius_pemantauan_2.js"></script>
-    <script src="data/titik_pemantauan_koordinat_3.js"></script>
-    <script src="script.js"></script>
+    <script src="data/titik_pemantauan_koordinat_3.js?v=3"></script>
+    <script src="script.js?v=3"></script>
     <script>
       (function () {
         var map = L.map("map", {
@@ -246,11 +246,10 @@
         legend.onAdd = function () {
           var div = L.DomUtil.create("div", "legend-box");
           div.innerHTML =
-            "<strong>Legenda Suhu &amp; Status</strong><br/>" +
-            '<span class="legend-dot" style="background:#16a34a"></span>Sejuk (&lt; 27 °C) / Live<br/>' +
-            '<span class="legend-dot" style="background:#f59e0b"></span>Sedang (27–30 °C) / Pending<br/>' +
-            '<span class="legend-dot" style="background:#dc2626"></span>Panas (&gt; 30 °C)<br/>' +
-            '<span style="display:inline-block;width:12px;border-top:2px dashed #b45309;vertical-align:middle;margin-right:6px"></span>Batch 2 (Menunggu Channel)';
+            "<strong>Legenda Suhu Udara</strong><br/>" +
+            '<span class="legend-dot" style="background:#16a34a"></span>Sejuk (&lt; 27 °C)<br/>' +
+            '<span class="legend-dot" style="background:#f59e0b"></span>Sedang (27–30 °C)<br/>' +
+            '<span class="legend-dot" style="background:#dc2626"></span>Panas (&gt; 30 °C)';
           return div;
         };
         legend.addTo(map);
