@@ -1,0 +1,157 @@
+/* Additive styles for Kota Yogyakarta 9-point WebGIS (Kelompok 4 - Pahlawan) */
+.status-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+}
+.status-badge.live {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+.status-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+.status-summary-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 10px 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.status-summary-bar .live-pill {
+  color: #86efac;
+}
+.status-summary-bar .pend-pill {
+  color: #fcd34d;
+}
+.monitoring-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+.monitoring-cards .card {
+  width: 100% !important;
+  max-width: none !important;
+}
+.stasiun-thumbnail {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.webgis-content {
+  min-height: 460px;
+}
+.point-popup-img {
+  width: 200px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 6px 0;
+  display: block;
+}
+.pending-chart-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 170px;
+  padding: 14px;
+  border: 2px dashed #f59e0b;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.pending-chart-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+.team-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.team-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 24px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e3a8a, #0284c7);
+}
+.kemantren-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #1e3a8a;
+  background: rgba(255, 255, 255, 0.72);
+  border: none;
+  box-shadow: none;
+  padding: 1px 4px;
+}
+.legend-box {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #0f172a;
+}
+.legend-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.kemantren-meta {
+  font-size: 12px;
+  color: #475569;
+  margin: 2px 0 6px;
+}
+.hero-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+}

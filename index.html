@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="yogya-theme.css" />
+    <title>Home | Monitoring Suhu & Kelembaban Kota Yogyakarta — Kelompok 4</title>
+  </head>
+  <body>
+    <div class="container">
+      <aside id="sidebar">
+        <div class="sidebar-head">
+          <div class="sidebar-title">
+            <button id="toggle-btn" aria-label="Toggle Sidebar">☰</button>
+            <h2>Yogya WebGIS</h2>
+          </div>
+          <div class="sidebar-subtitle">
+            <p>Sistem Monitoring Suhu dan Kelembaban Kota Yogyakarta</p>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <a href="index.html" class="active">🏠<span class="nav-labels">Home</span></a>
+          </li>
+          <li>
+            <a href="maps.html">🗺️<span class="nav-labels">Maps</span></a>
+          </li>
+          <li>
+            <a href="about.html">👤<span class="nav-labels">About</span></a>
+          </li>
+        </ul>
+      </aside>
+      <main>
+        <section class="hero">
+          <div class="overlay"></div>
+          <div class="hero-content">
+            <div class="hero-tag">Tugas Akhir SIG 2026 — Kelompok 4 "Pahlawan" (GAB A)</div>
+            <h1>Monitoring Suhu dan Kelembaban</h1>
+            <p class="subtitle">
+              9 Titik Pemantauan IoT (ESP32, DHT22, GPS NEO-6M) di Kota Yogyakarta berbasis QGIS &amp; ThingSpeak.
+            </p>
+            <a href="maps.html" class="cta-button">Lihat Peta Interaktif</a>
+          </div>
+        </section>
+
+        <section class="sensors">
+          <h2>Sensor yang Digunakan</h2>
+          <div class="sensor-list">
+            <div class="sensor-item">
+              <img
+                src="https://tokoteknologi.co.id/resources/image/18/c1/f.jpg"
+                alt="DHT22"
+                class="sensor-icon"
+              />
+              <h3>DHT22</h3>
+              <p>Sensor suhu (°C) dan kelembaban relatif (%) untuk 9 titik Kota Yogyakarta.</p>
+            </div>
+            <div class="sensor-item">
+              <img
+                src="https://tokoteknologi.co.id/resources/image/18/bf/6.jpg"
+                alt="GPS NEO 6M"
+                class="sensor-icon"
+              />
+              <h3>GPS NEO 6M</h3>
+              <p>Penentuan koordinat real-time (NMEA) di 9 Kemantren Kota Yogyakarta.</p>
+            </div>
+            <div class="sensor-item">
+              <img
+                src="https://raharja.ac.id/wp-content/uploads/2021/11/ESP32-Module.png"
+                alt="ESP32"
+                class="sensor-icon"
+              />
+              <h3>ESP32</h3>
+              <p>Mikrokontroler WiFi untuk simulasi Wokwi &amp; pengiriman data ke ThingSpeak.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="monitoring-points">
+          <h2>9 Titik Pemantauan — Kota Yogyakarta</h2>
+          <div class="status-summary-bar" id="home-status-summary">
+            <span>Status Integrasi Channel ThingSpeak</span>
+            <span>Memuat...</span>
+          </div>
+          <div class="monitoring-cards" id="monitoring-cards-container"></div>
+        </section>
+
+        <section class="location">
+          <h2>Area Studi &amp; Asal Kampus</h2>
+          <div class="location-content">
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63245.97085555633!2d110.3398252!3d-7.8032485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a5787bd5b6bc5%3A0x21723fd4d3684f71!2sYogyakarta%2C%20Kota%20Yogyakarta%2C%20Daerah%20Istimewa%20Yogyakarta!5e0!3m2!1sid!2sid!4v1734570592136!5m2!1sid!2sid"
+                width="100%"
+                height="450"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="contact-info">
+              <div>
+                <h3>Kelompok 4 — "Pahlawan"</h3>
+                <p><strong>Area Studi:</strong> Kota Yogyakarta (14 Kemantren, EPSG:32749)</p>
+                <p><strong>Kampus:</strong> S1 Ilmu Komputer, FMIPA Universitas Pakuan, Bogor</p>
+                <p><strong>Komponen:</strong> 6 Anggota · 9 Titik IoT · GPS &amp; Suhu/Kelembaban</p>
+                <p><strong>Status Saat Ini:</strong> 9/9 Titik Pemantauan Aktif (LIVE ThingSpeak &amp; Wokwi ESP32).</p>
+              </div>
+              <div>
+                <a class="hub-button" href="about.html">Lihat Daftar Anggota</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/thingspeak-config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

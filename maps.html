@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width"
+    />
+    <link rel="stylesheet" href="css/leaflet.css" />
+    <link rel="stylesheet" href="css/L.Control.Layers.Tree.css" />
+    <link rel="stylesheet" href="css/L.Control.Locate.min.css" />
+    <link rel="stylesheet" href="css/fontawesome-all.min.css" />
+    <link rel="stylesheet" href="css/leaflet-search.css" />
+    <link rel="stylesheet" href="css/leaflet-measure.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="yogya-theme.css" />
+    <style>
+      #map {
+        width: 100%;
+        height: 100%;
+      }
+      .leaflet-control-layers-toggle {
+        width: 40px !important;
+        height: 40px !important;
+      }
+    </style>
+    <title>Maps | Monitoring Suhu & Kelembaban Kota Yogyakarta — Kelompok 4</title>
+  </head>
+  <body>
+    <div class="webgis-container">
+      <aside id="sidebar">
+        <div class="sidebar-head">
+          <div class="sidebar-title">
+            <button id="toggle-btn" aria-label="Toggle Sidebar">☰</button>
+            <h2>Yogya WebGIS</h2>
+          </div>
+          <div class="sidebar-subtitle">
+            <p>Sistem Monitoring Suhu dan Kelembaban Kota Yogyakarta</p>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <a href="index.html">🏠<span class="nav-labels">Home</span></a>
+          </li>
+          <li>
+            <a href="maps.html" class="active">🗺️<span class="nav-labels">Maps</span></a>
+          </li>
+          <li>
+            <a href="about.html">👤<span class="nav-labels">About</span></a>
+          </li>
+        </ul>
+      </aside>
+      <main>
+        <section class="webgis-content" id="map"></section>
+
+        <section class="statitics" id="statistics-section">
+          <div class="toggle-statistic-section">
+            <button id="toggle-statistics" aria-label="Toggle Statistik"></button>
+          </div>
+
+          <div class="clock">
+            <span id="live-clock">Memuat waktu...</span>
+          </div>
+
+          <div class="status-summary-bar" id="stats-status-summary">
+            <span>Status Channel</span>
+            <span>Memuat...</span>
+          </div>
+
+          <div id="statistics-cards-container"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/leaflet.js"></script>
+    <script src="js/L.Control.Layers.Tree.min.js"></script>
+    <script src="js/L.Control.Locate.min.js"></script>
+    <script src="js/leaflet-hash.js"></script>
+    <script src="js/leaflet-measure.js"></script>
+    <script src="js/thingspeak-config.js"></script>
+    <script src="data/administrasi_kota_yogyakarta_1.js"></script>
+    <script src="data/radius_pemantauan_2.js"></script>
+    <script src="data/titik_pemantauan_koordinat_3.js"></script>
+    <script src="script.js"></script>
+    <script>
+      (function () {
+        var map = L.map("map", {
+          zoomControl: true,
+          maxZoom: 20,
+          minZoom: 11,
+        }).setView([-7.8025, 110.3715], 13);
+        window.map = map;
+
+        new L.Hash(map);
+        map.attributionControl.setPrefix("TA SIG 2026 — Kelompok 4 Pahlawan &middot; Leaflet");
+
+        var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap contributors",
+        }).addTo(map);
+
+        var gsat = L.tileLayer("https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}", {
+          maxZoom: 20,
+          attribution: "&copy; Google Satellite",
+        });
+
+        L.control.locate({ locateOptions: { maxZoom: 18 } }).addTo(map);
+
+        var measureControl = new L.Control.Measure({
+          position: "topleft",
+          primaryLengthUnit: "meters",
+          secondaryLengthUnit: "kilometers",
+          primaryAreaUnit: "sqmeters",
+          secondaryAreaUnit: "hectares",
+        });
+        measureControl.addTo(map);
+
+        // Layer 1: Batas 14 Kemantren Kota Yogyakarta
+        var adminLayer = L.geoJson(json_administrasi_kota_yogyakarta_1, {
+          style: function () {
+            return {
+              color: "#1e3a8a",
+              weight: 1.8,
+              fillColor: "#bae6fd",
+              fillOpacity: 0.22,
+            };
+          },
+          onEachFeature: function (feature, layer) {
+            var p = feature.properties || {};
+            layer.bindPopup(
+              "<strong>Kemantren " + (p.kemantren || "") + "</strong><br/>" +
+              "Kota Yogyakarta, DI Yogyakarta<br/>" +
+              "Luas: " + (p.luas_km2 ? Number(p.luas_km2).toFixed(2) + " km²" : "-")
+            );
+            layer.bindTooltip(p.kemantren || "", {
+              permanent: true,
+              direction: "center",
+              className: "kemantren-label",
+            });
+          },
+        }).addTo(map);
+
+        function tempColor(suhu) {
+          var t = parseFloat(suhu);
+          if (isNaN(t)) return "#f59e0b";
+          if (t < 27) return "#16a34a";
+          if (t <= 30) return "#f59e0b";
+          return "#dc2626";
+        }
+
+        function radiusPopupHtml(p) {
+          var st = p.status_channel === "live" || p.status === "live"
+            ? '<span class="status-badge live">LIVE ThingSpeak</span>'
+            : '<span class="status-badge pending">Batch 2 — Menunggu Channel</span>';
+          return (
+            "<div>" + st +
+            "<br/><strong>" + p.nama + "</strong> (Radius 500 m)<br/>" +
+            "Kemantren: " + p.kemantren + "<br/>" +
+            "Suhu: <strong>" + Number(p.suhu).toFixed(2) + " °C</strong><br/>" +
+            "Kelembaban: <strong>" + Number(p.kelembaban).toFixed(2) + " %</strong><br/>" +
+            "Jarak ke Jalan Utama: " + Number(p.jarak_jln).toFixed(1) + " m" +
+            "</div>"
+          );
+        }
+
+        // Layer 2: Radius Pemantauan 500 m (dynamic color by live temperature)
+        var radiusLayer = L.geoJson(json_radius_pemantauan_2, {
+          style: function (feature) {
+            var p = feature.properties || {};
+            var c = tempColor(p.suhu);
+            var isLive = p.status_channel === "live";
+            return {
+              color: c,
+              weight: isLive ? 2.2 : 1.8,
+              dashArray: isLive ? "" : "6,5",
+              fillColor: c,
+              fillOpacity: isLive ? 0.28 : 0.16,
+            };
+          },
+          onEachFeature: function (feature, layer) {
+            layer.bindPopup(radiusPopupHtml(feature.properties || {}));
+          },
+        }).addTo(map);
+
+        function pointPopupHtml(p) {
+          var isLive = p.status_channel === "live" || p.status === "live";
+          var st = isLive
+            ? '<span class="status-badge live">LIVE ThingSpeak</span>'
+            : '<span class="status-badge pending">Batch 2 — Menunggu Channel</span>';
+          return (
+            '<div style="min-width:210px">' +
+            st +
+            "<br/><strong>" + p.nama + "</strong><br/>" +
+            '<img class="point-popup-img" width="200" height="120" src="' + p.foto + '" alt="' + p.nama + '" />' +
+            "Kemantren: " + p.kemantren + " (Kel. " + p.kelurahan + ")<br/>" +
+            "Koordinat: " + Number(p.lat).toFixed(6) + ", " + Number(p.lon).toFixed(6) + "<br/>" +
+            "Suhu: <strong>" + Number(p.suhu).toFixed(2) + " °C</strong> | RH: <strong>" + Number(p.kelembaban).toFixed(2) + "%</strong><br/>" +
+            "Jarak Jalan Utama: " + Number(p.jarak_jln).toFixed(1) + " m<br/>" +
+            '<a target="_blank" href="https://www.google.com/maps?q=' + p.lat + "," + p.lon + '">Buka di Google Maps</a>' +
+            "</div>"
+          );
+        }
+
+        // Layer 3: 9 Monitoring Points
+        var pointsLayer = L.geoJson(json_titik_pemantauan_koordinat_3, {
+          pointToLayer: function (feature, latlng) {
+            var p = feature.properties || {};
+            var isLive = p.status_channel === "live";
+            return L.circleMarker(latlng, {
+              radius: 8,
+              color: "#ffffff",
+              weight: 2,
+              fillColor: isLive ? "#16a34a" : "#f59e0b",
+              fillOpacity: 0.95,
+            });
+          },
+          onEachFeature: function (feature, layer) {
+            layer.bindPopup(pointPopupHtml(feature.properties || {}), {
+              maxWidth: 260,
+              autoPanPaddingTopLeft: [20, 48],
+              autoPanPaddingBottomRight: [20, 20],
+            });
+          },
+        }).addTo(map);
+
+        map.fitBounds(adminLayer.getBounds(), { padding: [20, 20] });
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            map.invalidateSize(true);
+            map.fitBounds(adminLayer.getBounds(), { padding: [20, 20] });
+          }, 450);
+        });
+
+        L.control.layers(
+          { OpenStreetMap: osm, "Google Satellite": gsat },
+          {
+            "9 Titik Pemantauan IoT": pointsLayer,
+            "Radius Pemantauan (500 m)": radiusLayer,
+            "Batas 14 Kemantren Kota Yogyakarta": adminLayer,
+          },
+          { collapsed: true }
+        ).addTo(map);
+
+        var legend = L.control({ position: "bottomleft" });
+        legend.onAdd = function () {
+          var div = L.DomUtil.create("div", "legend-box");
+          div.innerHTML =
+            "<strong>Legenda Suhu &amp; Status</strong><br/>" +
+            '<span class="legend-dot" style="background:#16a34a"></span>Sejuk (&lt; 27 °C) / Live<br/>' +
+            '<span class="legend-dot" style="background:#f59e0b"></span>Sedang (27–30 °C) / Pending<br/>' +
+            '<span class="legend-dot" style="background:#dc2626"></span>Panas (&gt; 30 °C)<br/>' +
+            '<span style="display:inline-block;width:12px;border-top:2px dashed #b45309;vertical-align:middle;margin-right:6px"></span>Batch 2 (Menunggu Channel)';
+          return div;
+        };
+        legend.addTo(map);
+
+        window.updateLayer = function () {
+          radiusLayer.clearLayers();
+          radiusLayer.addData(json_radius_pemantauan_2);
+          pointsLayer.clearLayers();
+          pointsLayer.addData(json_titik_pemantauan_koordinat_3);
+        };
+      })();
+    </script>
+  </body>
+</html>
